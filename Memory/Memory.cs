@@ -3,7 +3,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 
-namespace AssaultCubeCheat.Core
+namespace AssaultCubeCheat.Memory
 {
     public class Memory : IDisposable // Permet d'appeler Dispose() pour fermer proprement le handle Windows à la fin
     {
@@ -159,6 +159,40 @@ namespace AssaultCubeCheat.Core
             else
             {
                 return new IntPtr(rawAddress);
+            }
+        }
+
+        public byte[]? ReadBytes(IntPtr address, int size)
+        {
+            if (size <= 0)
+            {
+                return null;
+            }
+
+            byte[] buffer = new byte[size];
+            bool succes = TryReadBytes(address, buffer);
+
+            if (succes == true)
+            {
+                return buffer;
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        public float ReadFloat(IntPtr address)
+        {
+            byte[]? buffer = ReadBytes(address, 4); // Un float fait toujours 4 octets
+
+            if (buffer != null)
+            {
+                return BitConverter.ToSingle(buffer, 0);
+            }
+            else
+            {
+                return 0f;
             }
         }
 

@@ -1,3 +1,5 @@
+using AssaultCubeCheat.UI;
+
 namespace AssaultCubeCheat
 {
     internal static class Program

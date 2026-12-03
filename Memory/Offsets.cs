@@ -1,7 +1,7 @@
-﻿namespace AssaultCubeCheat.Core
+﻿namespace AssaultCubeCheat.Memory
 {
     /// <summary>
-    /// Centralise les offsets hexadécimaux validés pour AssaultCube v1.3.0.2 (x86).
+    /// offsets hexadécimaux pour AssaultCube v1.3.0.2
     /// </summary>
     public static class Offsets
     {
@@ -12,5 +12,20 @@
         public const int CurrentWeapon = 0x374;
         public const int WeaponAmmoPtr = 0x14;
         public const int AmmoValue = 0x0;
+
+        // Pointeur vers la liste des joueurs depuis ModuleBase
+        public const int EntityList = 0x18AC04;
+
+        // Nombre actuel de joueurs dans la partie depuis ModuleBase
+        public const int EntityCount = 0x18AC0C;
+
+        // Matrice de vue 4x4 (16 floats = 64 octets) depuis ModuleBase
+        public const int ViewMatrix = 0x17DFD0;
+
+        // Offsets relatifs à chaque objet PlayerEntity
+        public const int HeadPos = 0x4;   // X = +0x4, Y = +0x8, Z = +0xC
+        public const int FeetPos = 0x28;  // X = +0x28, Y = +0x2C, Z = +0x30
+        public const int Health = 0xEC;   // Points de vie (int)
+        public const int Team = 0x30C;    // Équipe du joueur (int : 0 ou 1)
     }
 }

@@ -1,4 +1,4 @@
-﻿namespace AssaultCubeCheat
+﻿namespace AssaultCubeCheat.UI
 {
     partial class MenuForm
     {
@@ -30,27 +30,43 @@
         {
             components = new System.ComponentModel.Container();
             chkInfiniteAmmo = new CheckBox();
+            chkWallhack = new CheckBox();
             timerMain = new System.Windows.Forms.Timer(components);
+            timerOverlay = new System.Windows.Forms.Timer(components);
             SuspendLayout();
             // 
             // chkInfiniteAmmo
             // 
             chkInfiniteAmmo.AutoSize = true;
-            chkInfiniteAmmo.Location = new Point(233, 62);
+            chkInfiniteAmmo.Location = new Point(12, 12);
             chkInfiniteAmmo.Name = "chkInfiniteAmmo";
-            chkInfiniteAmmo.Size = new Size(101, 24);
+            chkInfiniteAmmo.Size = new Size(147, 24);
             chkInfiniteAmmo.TabIndex = 0;
-            chkInfiniteAmmo.Text = "checkBox1";
+            chkInfiniteAmmo.Text = "Munitions infinies";
             chkInfiniteAmmo.UseVisualStyleBackColor = true;
+            chkInfiniteAmmo.CheckedChanged += chkInfiniteAmmo_CheckedChanged;
+            // 
+            // chkWallhack
+            // 
+            chkWallhack.AutoSize = true;
+            chkWallhack.Location = new Point(12, 42);
+            chkWallhack.Name = "chkWallhack";
+            chkWallhack.Size = new Size(147, 24);
+            chkWallhack.TabIndex = 1;
+            chkWallhack.Text = "Wallhack (ESP 2D)";
+            chkWallhack.UseVisualStyleBackColor = true;
+            chkWallhack.CheckedChanged += chkWallhack_CheckedChanged;
             // 
             // MenuForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(313, 450);
+            Controls.Add(chkWallhack);
             Controls.Add(chkInfiniteAmmo);
             Name = "MenuForm";
-            Text = "MenuForm";
+            Text = "C# AssaultCube cheats";
+            Load += MenuForm_Load;
             ResumeLayout(false);
             PerformLayout();
         }
@@ -58,6 +74,8 @@
         #endregion
 
         private CheckBox chkInfiniteAmmo;
+        private CheckBox chkWallhack;
         private System.Windows.Forms.Timer timerMain;
+        private System.Windows.Forms.Timer timerOverlay;
     }
 }
