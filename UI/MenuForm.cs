@@ -14,6 +14,7 @@ namespace AssaultCubeCheat.UI
         private readonly Memory.Memory _memory = new();
         private readonly GameWatcher _gameWatcher = new();
         private readonly OverlayForm _overlayForm = new();
+        private readonly Aimbot _aimbot = new();
 
         public MenuForm()
         {
@@ -46,6 +47,25 @@ namespace AssaultCubeCheat.UI
 
         private void TimerOverlay_Tick(object? sender, EventArgs e)
         {
+            if (CheatState.Wallhack == false && CheatState.Aimbot == false)
+            {
+                HideOverlay();
+                return;
+            }
+
+            // Attachement au processus du jeu s'il tourne
+            if (!_memory.IsAttached() && !_memory.Attach(TargetProcessName))
+            {
+                HideOverlay();
+                return;
+            }
+
+            // Exécute l'Aimbot si activé (et si le clic droit est maintenu)
+            if (CheatState.Aimbot == true)
+            {
+                _aimbot.Update(_memory);
+            }
+
             if (CheatState.Wallhack == false)
             {
                 HideOverlay();
@@ -55,12 +75,6 @@ namespace AssaultCubeCheat.UI
             // Vérifie si le jeu est lancé et récupère la taille/position de sa fenêtre
             Rectangle gameRect;
             if (_gameWatcher.TryGetGameWindowRect(out gameRect) == false)
-            {
-                HideOverlay();
-                return;
-            }
-
-            if (!_memory.IsAttached() && !_memory.Attach(TargetProcessName))
             {
                 HideOverlay();
                 return;
@@ -231,6 +245,11 @@ namespace AssaultCubeCheat.UI
             {
                 HideOverlay();
             }
+        }
+
+        private void chkAimbot_CheckedChanged(object sender, EventArgs e)
+        {
+            CheatState.Aimbot = chkAimbot.Checked;
         }
 
         private void MenuForm_Load(object sender, EventArgs e)

@@ -25,6 +25,8 @@
         // Offsets relatifs à chaque objet PlayerEntity
         public const int HeadPos = 0x4;   // X = +0x4, Y = +0x8, Z = +0xC
         public const int FeetPos = 0x28;  // X = +0x28, Y = +0x2C, Z = +0x30
+        public const int Yaw = 0x34;      // Angle horizontal de la caméra (float)
+        public const int Pitch = 0x38;    // Angle vertical de la caméra (float)
         public const int Health = 0xEC;   // Points de vie (int)
         public const int Team = 0x30C;    // Équipe du joueur (int : 0 ou 1)
     }

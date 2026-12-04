@@ -135,7 +135,7 @@ namespace AssaultCubeCheat.Memory
 
         public int ReadInt(IntPtr address)
         {
-            byte[] buffer = new byte[4]; // Un int fait toujours 4 octets
+            byte[] buffer = new byte[4]; // Un int fait 4 octets
             bool succes = TryReadBytes(address, buffer);
 
             if (succes == true)
@@ -184,7 +184,7 @@ namespace AssaultCubeCheat.Memory
 
         public float ReadFloat(IntPtr address)
         {
-            byte[]? buffer = ReadBytes(address, 4); // Un float fait toujours 4 octets
+            byte[]? buffer = ReadBytes(address, 4); // Un float fait 4 octets
 
             if (buffer != null)
             {
@@ -197,6 +197,28 @@ namespace AssaultCubeCheat.Memory
         }
 
         public bool WriteInt(IntPtr address, int value)
+        {
+            if (IsAttached() == false || address == IntPtr.Zero)
+            {
+                return false;
+            }
+
+            byte[] buffer = BitConverter.GetBytes(value);
+            IntPtr bytesWritten;
+
+            bool succes = WriteProcessMemory(_processHandle, address, buffer, buffer.Length, out bytesWritten);
+
+            if (succes == true && bytesWritten.ToInt32() == buffer.Length)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        public bool WriteFloat(IntPtr address, float value)
         {
             if (IsAttached() == false || address == IntPtr.Zero)
             {

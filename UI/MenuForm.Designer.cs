@@ -31,6 +31,7 @@
             components = new System.ComponentModel.Container();
             chkInfiniteAmmo = new CheckBox();
             chkWallhack = new CheckBox();
+            chkAimbot = new CheckBox();
             timerMain = new System.Windows.Forms.Timer(components);
             timerOverlay = new System.Windows.Forms.Timer(components);
             SuspendLayout();
@@ -57,11 +58,23 @@
             chkWallhack.UseVisualStyleBackColor = true;
             chkWallhack.CheckedChanged += chkWallhack_CheckedChanged;
             // 
+            // chkAimbot
+            // 
+            chkAimbot.AutoSize = true;
+            chkAimbot.Location = new Point(12, 72);
+            chkAimbot.Name = "chkAimbot";
+            chkAimbot.Size = new Size(147, 24);
+            chkAimbot.TabIndex = 2;
+            chkAimbot.Text = "Aimbot (Clic droit)";
+            chkAimbot.UseVisualStyleBackColor = true;
+            chkAimbot.CheckedChanged += chkAimbot_CheckedChanged;
+            // 
             // MenuForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(313, 450);
+            Controls.Add(chkAimbot);
             Controls.Add(chkWallhack);
             Controls.Add(chkInfiniteAmmo);
             Name = "MenuForm";
@@ -75,6 +88,7 @@
 
         private CheckBox chkInfiniteAmmo;
         private CheckBox chkWallhack;
+        private CheckBox chkAimbot;
         private System.Windows.Forms.Timer timerMain;
         private System.Windows.Forms.Timer timerOverlay;
     }
